@@ -12,11 +12,16 @@ public class ShopNexus : MonoBehaviour
     public TMP_Text StatusText;
     public Button BuyButton;
 
+    [Header("Unlock System")]
+    [SerializeField] private int UnlockAtLevel = 2;
+    [SerializeField] private GameObject ShopEntry;
+
     [SerializeField] SoundData _ClickSound;
 
     private void Start()
     {
         BuyButton.onClick.AddListener(OnBuyClicked);
+        CheckUnlock();
         UpdateUI();
     }
 
@@ -57,6 +62,12 @@ public class ShopNexus : MonoBehaviour
             return;
         }
 
+        if (GameManager.Instance.currentLevel < UnlockAtLevel)
+        {
+            Debug.Log("mejora bloqueada");
+            return;
+        }
+
         // chequeo si puedo pagar
         if (!BloodEchoesManager.CanPurchase(Cost))
         {
@@ -89,5 +100,21 @@ public class ShopNexus : MonoBehaviour
             $"Costo: {Cost} Blood Echoes. Tenés: {currentCurrency:F0}";
 
         BuyButton.interactable = currentCurrency >= Cost;
+    }
+
+    private void CheckUnlock()
+    {
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("no hay gm");
+            return;
+        }
+
+        bool unlocked = GameManager.Instance.currentLevel >= UnlockAtLevel;
+
+        if (ShopEntry != null)
+        {
+            ShopEntry.SetActive(unlocked);
+        }
     }
 }
