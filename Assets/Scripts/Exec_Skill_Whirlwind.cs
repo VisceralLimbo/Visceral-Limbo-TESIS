@@ -13,6 +13,7 @@ public class Exec_Skill_Whirlwind : Visceral_SkillLogic
 
     [Header("Skill Parameters")]
     [SerializeField] PlayerContext _Context;
+    [SerializeField] private float _skillStartDealingDamageWindUp;
     [SerializeField] float SkillAttackRadius;
     [SerializeField] float SkillDuration;
     [SerializeField] float Damage;
@@ -83,6 +84,8 @@ public class Exec_Skill_Whirlwind : Visceral_SkillLogic
         lastHitTime.Clear();
 
         float timer = 0;
+
+        yield return new WaitForSeconds(_skillStartDealingDamageWindUp);
 
         while (timer < SkillDuration)
         {
