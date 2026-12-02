@@ -57,7 +57,7 @@ public class Corpus_MovementRotateState : BaseState
         CTX.SetGlobalCondition("ShouldMove", false);
         CTX.SetGlobalCondition("ShouldMoveAround", false);
 
-        _animHandler.SetParameter("Corpus_Anim", "SideWalk", AnimatorControllerParameterType.Bool, true);
+        _animHandler.SetParameter("Corpus_Anim", "SideWalk", AnimatorControllerParameterType.Trigger);
     }
 
     public override void OnTick(VisceralStateMachine CTX, float TickRate)
@@ -121,7 +121,6 @@ public class Corpus_MovementRotateState : BaseState
 
     public override void OnExit(VisceralStateMachine CTX)
     {
-        _animHandler.SetParameter("Corpus_Anim", "SideWalk", AnimatorControllerParameterType.Bool, false);
         _statePulse = 0;
 
         if (_movementStrategy != null)

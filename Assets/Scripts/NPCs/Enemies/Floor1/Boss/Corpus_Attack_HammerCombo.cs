@@ -104,59 +104,7 @@ public class Corpus_Attack_HammerCombo : BaseState, IStateEnergyCost
         {
             _MoveStrat.UpdateVelocity(Vector3.zero);
         }
-        /*
-         if(pulse < TimingDuration) 
-         {
-             pulse += Time.deltaTime;
-
-             if(pulse > 0.5)
-             {
-                 DrawWireframe = false;
-             }
-
-             //rotar hacia player
-             if (_Target != null)
-             {
-                 Vector3 Dir =  _Target.transform.position - _MoveStrat.GetKCC().Capsule.transform.position;
-                 _MoveStrat.UpdateRotation(Dir);
-             }
-         }
-         else
-         {
-             hits = Physics.OverlapSphere(_Model.transform.position, attackradius);
-
-             if (hits.Length > 0)
-             {
-                 foreach (Collider collider in hits)
-                 {
-                     // busca solo player healthcomp
-                     if (collider.TryGetComponent(out Player_HealthComp playerHp))
-                     {
-                         if (playerHp.Context == _Main_State.playerContext)
-                         {
-                             continue;
-                         }
-
-                         var DamageScore = new DamageScore();
-                         DamageScore.Attacker = _Main_State.playerContext;
-                         DamageScore.Victim = playerHp.Context;
-                         DamageScore.DamageAmount = AttackDamage;
-                         DamageScore.ElementalDamage = ElementType.Physical;
-                         DamageScore.FactionID = _Main_State.playerContext.faction;
-
-                         Vector3 Dir = playerHp.Context.PlayerTransform.position - _Main_State.playerContext.PlayerTransform.position;
-                         Dir.Normalize();
-
-                         playerHp.TakeDamageWithKnockback(Dir,_KnockbackValue,DamageScore);
-                     }
-                 }
-             }
-
-             pulse = 0;
-             CanExit = true;
-         }
-        */
-
+    
         pulse += Time.deltaTime * TimeDilationManager.GlobalTimeScale;
 
         // 1) windup phase
@@ -292,7 +240,5 @@ public class Corpus_Attack_HammerCombo : BaseState, IStateEnergyCost
             Gizmos.color = Color.red;
             Gizmos.DrawSphere(_Model.transform.position + (_Model.transform.forward + Vector3.forward), attackradius);
         }
-
-
     }
 }

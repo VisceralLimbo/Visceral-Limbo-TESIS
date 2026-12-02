@@ -189,6 +189,12 @@ public class Corpus_ButtSlam : BaseState, IStateEnergyCost
                 }
             }
 
+            // estamos cayendo, asi que pasamos animator a nuevo estado
+            if (_KCC.BaseVelocity.y <= 0)
+            {
+                _AnimatorHandler.SetParameter("Corpus_Anim", "ButtSlamToBall", AnimatorControllerParameterType.Trigger);
+            }
+
             // Solo chequeamos si aterrizó si YA pasamos el tiempo mínimo de aire (_MinAirTime).
             // Esto evita que detecte el suelo en el mismo frame que saltó.
             if (_AirTimer > _MinAirTime && _KCC.GroundingStatus.IsStableOnGround)

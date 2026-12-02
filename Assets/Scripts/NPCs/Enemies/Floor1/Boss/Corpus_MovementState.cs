@@ -51,7 +51,7 @@ public class Corpus_MovementState : BaseState
         CTX.SetGlobalCondition("ShouldMove", false);
         CTX.SetGlobalCondition("ShouldMoveAround", false);
 
-        _animHandler.SetParameter("Corpus_Anim", "Walk", AnimatorControllerParameterType.Bool, true);
+        _animHandler.SetParameter("Corpus_Anim", "Walk", AnimatorControllerParameterType.Trigger);
 
         _controller.NotifyAttackFinished();
     }
@@ -89,7 +89,7 @@ public class Corpus_MovementState : BaseState
 
     public override void OnExit(VisceralStateMachine CTX)
     {
-        _animHandler.SetParameter("Corpus_Anim", "Walk", AnimatorControllerParameterType.Bool, false);
+        _animHandler.SetParameter("Corpus_Anim", "Walk", AnimatorControllerParameterType.Trigger);
         base.OnExit(CTX);
     }
 }

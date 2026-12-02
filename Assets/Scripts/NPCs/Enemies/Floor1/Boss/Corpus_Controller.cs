@@ -193,8 +193,6 @@ public class Corpus_Controller : MonoBehaviour
         PauseEnergyRegen();
 
         // Limpiar condiciones de movimiento para que la FSM no se confunda al transicionar
-        _anim.SetParameter("Corpus_Anim", "SideWalk", AnimatorControllerParameterType.Bool, false);
-        _anim.SetParameter("Corpus_Anim", "Walk", AnimatorControllerParameterType.Bool, false);
         _stateMachine.SetGlobalCondition("ShouldMove", false);
         _stateMachine.SetGlobalCondition("ShouldMoveAround", false);
 

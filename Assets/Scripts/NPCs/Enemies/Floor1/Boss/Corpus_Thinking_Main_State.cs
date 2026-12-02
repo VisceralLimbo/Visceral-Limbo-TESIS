@@ -162,8 +162,6 @@ public class Corpus_Thinking_Main_State : BaseState
 
                 if (NextAttack != null)
                 {
-                    _Anim.SetParameter("Corpus_Anim", "SideWalk", AnimatorControllerParameterType.Bool, false);
-                    _Anim.SetParameter("Corpus_Anim", "Walk", AnimatorControllerParameterType.Bool, false);
                     stateMachine.SetGlobalCondition("ShouldMove", false);
                     stateMachine.SetGlobalCondition("ShouldMoveAround", false);
 

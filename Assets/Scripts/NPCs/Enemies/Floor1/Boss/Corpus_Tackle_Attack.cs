@@ -101,7 +101,9 @@ public class Corpus_Tackle_Attack : BaseState, IStateEnergyCost
 
   
         _movementStrategy.KillAllMovement();
-        _AnimatorHandler.SetParameter("Corpus_Anim", "Running", AnimatorControllerParameterType.Bool,true);
+
+        //Add timer here!
+        _AnimatorHandler.SetParameter("Corpus_Anim", "Charge", AnimatorControllerParameterType.Bool,true);
     }
 
     public override void OnExit(VisceralStateMachine CTX)
@@ -118,7 +120,7 @@ public class Corpus_Tackle_Attack : BaseState, IStateEnergyCost
         CTX.SetGlobalCondition(TransitionKey,false);
 
         OnTackleEnd?.Invoke();
-        _AnimatorHandler.SetParameter("Corpus_Anim", "Running", AnimatorControllerParameterType.Bool, false);
+        _AnimatorHandler.SetParameter("Corpus_Anim", "Charge", AnimatorControllerParameterType.Bool, false);
 
         base.OnExit(CTX);
     }
