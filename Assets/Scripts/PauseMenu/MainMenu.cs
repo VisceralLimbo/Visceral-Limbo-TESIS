@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class MainMenu : MonoBehaviour
 
     [SerializeField] private GameObject menuFirstButton;
     [SerializeField] private GameObject optionsFirstButton;
+    [SerializeField] private Button shopButton;
 
     private void Awake()
     {
@@ -21,10 +23,18 @@ public class MainMenu : MonoBehaviour
     public void Start()
     {
         EventSystem.current.SetSelectedGameObject(menuFirstButton);
+
+        UpdateShopButton();
     }
 
     public void MainMenuShop()
     {
+        if (GameManager.Instance == null || GameManager.Instance.currentLevel < 2)
+        {
+            Debug.Log("La tienda esta bloqueada");
+            return;
+        }
+
         LoadGameScene("Nexus");
         PlayClick();
     }
@@ -100,5 +110,14 @@ public class MainMenu : MonoBehaviour
     private void PlayClick()
     {
         SoundManager.Instance.CreateSound().WithSoundData(_ClickSound).WithPosition(transform.position).play();
+    }
+    private void UpdateShopButton()
+    {
+        bool canAccessShop =
+            GameManager.Instance != null &&
+            GameManager.Instance.currentLevel >= 2;
+
+        shopButton.interactable = canAccessShop;
+
     }
 }
