@@ -91,6 +91,7 @@ public class Corpus_ButtSlam : BaseState, IStateEnergyCost
 
     public override void OnExit(VisceralStateMachine CTX)
     {
+        //_AnimatorHandler.SetParameter("Corpus_Anim", "Idle", AnimatorControllerParameterType.Trigger);
         base.OnExit(CTX);
         _Main_State.NotifyAttackFinished();
         _ExecutingAttack = false;

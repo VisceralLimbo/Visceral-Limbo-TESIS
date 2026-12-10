@@ -77,6 +77,7 @@ public class Corpus_Attack_HammerCombo : BaseState, IStateEnergyCost
 
     public override void OnExit(VisceralStateMachine CTX)
     {
+        //_AnimHandler.SetParameter("Corpus_Anim", "Idle", AnimatorControllerParameterType.Trigger);
         _Main_State.NotifyAttackFinished();
         DamagedEntities.Clear();
         ColliderEntities.Clear();

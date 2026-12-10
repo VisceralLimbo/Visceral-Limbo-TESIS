@@ -114,8 +114,8 @@ public class Corpus_FlamePillar_Attack : BaseState, IStateEnergyCost
     {
 
         animHandler.SetParameter("Corpus_Anim", "PilarAttack", AnimatorControllerParameterType.Bool, false);
-
-        if(_attackRoutine != null) StopCoroutine(_attackRoutine);
+        //animHandler.SetParameter("Corpus_Anim", "Idle", AnimatorControllerParameterType.Trigger);
+        if (_attackRoutine != null) StopCoroutine(_attackRoutine);
 
         thinker.NotifyAttackFinished();
         base.OnExit(CTX);

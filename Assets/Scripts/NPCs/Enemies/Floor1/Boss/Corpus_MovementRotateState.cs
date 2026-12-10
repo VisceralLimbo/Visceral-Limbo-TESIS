@@ -121,6 +121,7 @@ public class Corpus_MovementRotateState : BaseState
 
     public override void OnExit(VisceralStateMachine CTX)
     {
+        _animHandler.SetParameter("Corpus_Anim", "Idle", AnimatorControllerParameterType.Trigger);
         _statePulse = 0;
 
         if (_movementStrategy != null)

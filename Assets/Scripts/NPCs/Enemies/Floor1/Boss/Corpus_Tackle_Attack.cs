@@ -121,7 +121,7 @@ public class Corpus_Tackle_Attack : BaseState, IStateEnergyCost
 
         OnTackleEnd?.Invoke();
         _AnimatorHandler.SetParameter("Corpus_Anim", "Charge", AnimatorControllerParameterType.Bool, false);
-
+        //_AnimatorHandler.SetParameter("Corpus_Anim", "Idle",AnimatorControllerParameterType.Trigger);
         base.OnExit(CTX);
     }
 

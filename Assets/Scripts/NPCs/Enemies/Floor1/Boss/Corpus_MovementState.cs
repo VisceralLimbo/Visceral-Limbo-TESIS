@@ -89,7 +89,7 @@ public class Corpus_MovementState : BaseState
 
     public override void OnExit(VisceralStateMachine CTX)
     {
-        _animHandler.SetParameter("Corpus_Anim", "Walk", AnimatorControllerParameterType.Trigger);
+        _animHandler.SetParameter("Corpus_Anim", "Idle", AnimatorControllerParameterType.Trigger);
         base.OnExit(CTX);
     }
 }
