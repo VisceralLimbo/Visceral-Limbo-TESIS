@@ -853,6 +853,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 54
       objectReference: {fileID: 0}
+    - target: {fileID: 143313192196578675, guid: f93b46a29e4a6334e8602e0b483004f2,
+        type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 153769143714798319, guid: f93b46a29e4a6334e8602e0b483004f2,
         type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -2448,6 +2453,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_enableWordWrapping
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8405209008639628907, guid: f93b46a29e4a6334e8602e0b483004f2,
+        type: 3}
+      propertyPath: m_Interactable
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8407245536369172815, guid: f93b46a29e4a6334e8602e0b483004f2,
         type: 3}
@@ -7902,7 +7912,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 2228224
+    m_Bits: 2293760
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: f2962ff475d2fd847a180b524086fe96, type: 2}
   m_TargetDisplay: 0
@@ -7944,8 +7954,11 @@ MonoBehaviour:
   playerTransform: {fileID: 544141301}
   zoomSpeed: 10
   minZoom: 10
-  maxZoom: 200
+  maxZoom: 100
   lerpSpeed: 5
+  playerIcon: {fileID: 1705812785}
+  minIconScale: 1
+  maxIconScale: 10
   tutorialScene: 0
 --- !u!1 &1804869221
 GameObject:

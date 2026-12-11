@@ -70,6 +70,11 @@ public class DoorScript : MonoBehaviour, IRaycastInteractable
                 originalIntensities[i] = 1f;
         }
 
+        if (minimapGlowIcon != null)
+        {
+            minimapGlowIcon.SetActive(false);
+        }
+
         UpdateMinimapVisuals();
     }
 
@@ -571,6 +576,17 @@ public class DoorScript : MonoBehaviour, IRaycastInteractable
             }
         }
     }
+    public void RevealOnMinimap()
+    {
+        if (minimapGlowIcon == null)
+
+        {
+            return;
+        }
+
+        minimapGlowIcon.SetActive(true);
+        UpdateMinimapVisuals();
+    }
 
     private IEnumerator BrieflyLockPlayer(Player_Movement movement)
     {
@@ -597,5 +613,8 @@ public class DoorScript : MonoBehaviour, IRaycastInteractable
         _StopperCol.enabled = true;
         _StopperCol.isTrigger = false;
     }
-
+    public DungeonEntryPoint GetEntryPointReference()
+    {
+        return _EntryPoint;
+    }
 }

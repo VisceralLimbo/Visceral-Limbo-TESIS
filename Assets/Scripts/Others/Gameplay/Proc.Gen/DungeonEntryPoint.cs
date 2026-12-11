@@ -35,4 +35,9 @@ public class DungeonEntryPoint : MonoBehaviour
     public void SetOwner(DungeonPart dungeonPart) => Owner = dungeonPart;
 
     public DungeonPart GetOwner() => Owner;
+
+    public DungeonPart GetConnectedTo()
+    {
+        return ConectedTo;
+    }
 }

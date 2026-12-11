@@ -6,6 +6,7 @@ public class RoomDiscovery : MonoBehaviour
     [SerializeField] private GameObject minimapVisual;
 
     private bool isDiscovered = false;
+    private DungeonPart dungeonPart;
 
     private void Awake()
     {
@@ -14,6 +15,8 @@ public class RoomDiscovery : MonoBehaviour
         {
             minimapVisual.SetActive(false);
         }
+
+        dungeonPart = GetComponentInParent<DungeonPart>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -28,6 +31,38 @@ public class RoomDiscovery : MonoBehaviour
             minimapVisual.SetActive(true);
         }
 
+        // revelo las puertas de la sala
+        RevealRoomDoors();
+
         Destroy(this);
+    }
+
+    private void RevealRoomDoors()
+    {
+        if (dungeonPart == null)
+        {
+            return;
+        }
+
+        DoorScript[] allDoors = FindObjectsOfType<DoorScript>(true);
+
+        int revealedCount = 0;
+        // reveal para  las peurtas 
+        foreach (DoorScript door in allDoors)
+        {
+            if (door == null)
+                continue;
+
+            DungeonEntryPoint entryPoint = door.GetEntryPointReference();
+
+            if (entryPoint == null)
+                continue;
+
+            if (entryPoint.GetOwner() == dungeonPart || entryPoint.GetConnectedTo() == dungeonPart)
+            {
+                door.RevealOnMinimap();
+                revealedCount++;
+            }
+        }
     }
 }

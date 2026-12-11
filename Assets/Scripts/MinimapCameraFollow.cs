@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class MinimapCameraFollow : MonoBehaviour
@@ -13,10 +14,16 @@ public class MinimapCameraFollow : MonoBehaviour
     [SerializeField] private float maxZoom = 150f;
     [SerializeField] private float lerpSpeed = 5f;
 
+    [Header("Player Icon Scaling")]
+    [SerializeField] private RectTransform playerIcon;
+    [SerializeField] private float minIconScale = 0.6f;
+    [SerializeField] private float maxIconScale = 1.2f;
+
     [Header("Scene Type")]
     [SerializeField] private bool tutorialScene;
 
     private float targetZoom;
+    private Vector3 targetIconScale;
 
     void Start()
     {
@@ -30,20 +37,20 @@ public class MinimapCameraFollow : MonoBehaviour
         if (playerTransform == null)
             return;
 
-        // si es tuto sin dungeongenerator
         if (tutorialScene)
         {
             FollowPlayer();
             HandleZoom();
+            HandleIconScale();
             return;
         }
 
-        // si es procedural con dungeongenerator
         if (DungeonGenerator.Instance != null &&
             DungeonGenerator.Instance.HasFinishedGeneration())
         {
             FollowPlayer();
             HandleZoom();
+            HandleIconScale();
         }
     }
 
@@ -75,6 +82,32 @@ public class MinimapCameraFollow : MonoBehaviour
         cam.orthographicSize = Mathf.Lerp(
             cam.orthographicSize,
             targetZoom,
+            Time.deltaTime * lerpSpeed
+        );
+    }
+
+    void HandleIconScale()
+    {
+        if (playerIcon == null)
+            return;
+
+        float zoomPercent = Mathf.InverseLerp(
+            minZoom,
+            maxZoom,
+            cam.orthographicSize
+        );
+
+        float iconScale = Mathf.Lerp(
+            minIconScale,
+            maxIconScale,
+            zoomPercent
+        );
+
+        targetIconScale = Vector3.one * iconScale;
+
+        playerIcon.localScale = Vector3.Lerp(
+            playerIcon.localScale,
+            targetIconScale,
             Time.deltaTime * lerpSpeed
         );
     }
