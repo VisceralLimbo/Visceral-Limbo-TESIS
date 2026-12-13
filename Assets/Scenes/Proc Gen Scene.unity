@@ -149,6 +149,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1770442531}
   m_PrefabAsset: {fileID: 0}
+--- !u!96 &67033479 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 4930851727240373649, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+    type: 3}
+  m_PrefabInstance: {fileID: 552598486}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &92659324
 GameObject:
   m_ObjectHideFlags: 0
@@ -3514,11 +3520,16 @@ PrefabInstance:
     - target: {fileID: 1517089907240841402, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1533672736564034383, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
         type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1791958332263712429, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1791958332263712429, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
@@ -3875,6 +3886,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4694740252791429965, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694740252791429965, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.21
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694740252791429965, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.11
+      objectReference: {fileID: 0}
     - target: {fileID: 4847287270814997606, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
         type: 3}
       propertyPath: m_IsActive
@@ -3919,6 +3945,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214072858761965791, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6292843548056883873, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
         type: 3}
@@ -4084,7 +4115,11 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 124869323}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5362874347921605111, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1610087336}
   m_SourcePrefab: {fileID: 100100000, guid: c9b37eb471cfbfe4b8e7d2c83992eee4, type: 3}
 --- !u!114 &552598487 stripped
 MonoBehaviour:
@@ -6791,6 +6826,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1171068495}
   m_CullTransparentMesh: 1
+--- !u!96 &1174786580 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 2652949802101751772, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+    type: 3}
+  m_PrefabInstance: {fileID: 552598486}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1184609449 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4448045118110309161, guid: ca770a3ee80826749817594493115613,
@@ -7204,6 +7245,53 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 770495438}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1610087333 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5362874347921605111, guid: c9b37eb471cfbfe4b8e7d2c83992eee4,
+    type: 3}
+  m_PrefabInstance: {fileID: 552598486}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1610087336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610087333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 769e75392305d3242a4cd63cd47e097a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _IsBleedActive: 0
+  _IsBoostActive: 0
+  _SwordMeshRenderer: {fileID: 552598490}
+  _NormalMaterial: {fileID: 2100000, guid: f29ce19c9349a8049a0716b67b5b1d15, type: 2}
+  _BoostMaterialGold: {fileID: 2100000, guid: ae8c75f743f4aff4abf9d3907113afe5, type: 2}
+  _BleedColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+  _BleedBlendValue: 0.04
+  _swordTrails:
+  - {fileID: 67033479}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _bleedSwordTrails:
+  - {fileID: 1174786580}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  swingSound:
+    Clip: {fileID: 8300000, guid: a2d450b1fbc9f754ab5d23e07a22fce6, type: 3}
+    mixerGroup: {fileID: -8742619173097497107, guid: ef146cfd61eeb1f4dabb04e83eca930a,
+      type: 2}
+    Loop: 0
+    PlayOnAwake: 0
+    SpatialBlend: 1
+    MinimunSoundDistance: 0
+    MaximunSoundDistance: 0
+    IsFrequent: 1
 --- !u!4 &1625036112 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3121049309655360764, guid: 4f1e96a4fcc3555408653618fe371825,
