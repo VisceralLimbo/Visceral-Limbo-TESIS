@@ -21,6 +21,7 @@ public class Player_MeleeComboComponent : Player_MeleeAttack
     private float _lastAttackTime;
     [SerializeField] private int _ComboCounter;
     private bool _HasFinishedAttack = true;
+    private bool _IsComboActive = false;
 
     [Header("Stats")]
     [SerializeField] private StatIdentifier _baseDamageStat;
@@ -46,15 +47,18 @@ public class Player_MeleeComboComponent : Player_MeleeAttack
 
     public void RunData(InputMovement PlayerInputs)
     {
-        if (_HasFinishedAttack && Time.time - _lastAttackTime > ComboResetTime)
+        if (_HasFinishedAttack && _IsComboActive && Time.time - _lastAttackTime > ComboResetTime)
         {
+            _IsComboActive = false;
             _ComboCounter = 0;
-            _Anim.SetTrigger("OnReleaseCombo");
+            _AnimHandler.SetParameter("PlayerWeapon", "IsAttacking", AnimatorControllerParameterType.Bool, false);
         }
 
         if (PlayerInputs.SustainedLeftMouseClick && _HasFinishedAttack)
         {
             _HasFinishedAttack = false;
+            _IsComboActive= true;
+
             _lastAttackTime = Time.time;
             StartCoroutine(AttackHandle());
         }
@@ -62,41 +66,45 @@ public class Player_MeleeComboComponent : Player_MeleeAttack
 
     private IEnumerator AttackHandle()
     {
+
+
         float currentDamageMultiplier = _PlayerContext?.Stats?.GetFloatStatValue(_baseDamageStat) ?? 1f;
         float attackSpeedMod = _PlayerContext?.Stats?.GetFloatStatValue(_attackSpeedStat) ?? 1f;
+
+        float effectiveSpeed = Mathf.Max(0.01f, attackSpeedMod * TimeDilationManager.GlobalTimeScale);
 
         if (_ComboCounter >= Combo.ComboSequence.Length) _ComboCounter = 0;
 
         var currentAttack = Combo.ComboSequence[_ComboCounter];
-
-     
+ 
         _Weapon.Damage = currentAttack.Damage + currentDamageMultiplier;
         _Weapon.KnockBack = currentAttack.KnockBack;
 
-        _Anim.speed = attackSpeedMod * TimeDilationManager.GlobalTimeScale;
-
-
+        // inicio de golpe
         _AnimHandler.SetParameter("PlayerWeapon", "AttackID", AnimatorControllerParameterType.Int, currentAttack.HashedID);
-        _AnimHandler.SetParameter("PlayerWeapon", "OnAttack", AnimatorControllerParameterType.Trigger);
+        _AnimHandler.SetParameter("PlayerWeapon", "IsAttacking", AnimatorControllerParameterType.Bool, true); ;
+        _AnimHandler.SetParameter("PlayerWeapon", "Param_AttackAnimationSpeed", AnimatorControllerParameterType.Float, attackSpeedMod);
 
         float startTime = (float)currentAttack.StartDealingDamageFrame / currentAttack.AnimFrameRate;
         float damageDuration = ((float)currentAttack.EndDealingDamageFrame - currentAttack.StartDealingDamageFrame) / currentAttack.AnimFrameRate;
         float remainingTime = ((float)currentAttack.AnimationLenght - currentAttack.EndDealingDamageFrame) / currentAttack.AnimFrameRate;
 
-        yield return new WaitForSeconds(startTime / attackSpeedMod);
+        yield return new WaitForSeconds(startTime / effectiveSpeed);
 
         // Disparamos el evento para que las visuales (trails, sonidos) reaccionen
         PlayerEvents.StartAttacking();
         _Weapon.Attacking();
 
-        yield return new WaitForSeconds(damageDuration / attackSpeedMod);
+        yield return new WaitForSeconds(damageDuration / effectiveSpeed);
 
         _Weapon.StopAttacking();
         PlayerEvents.EndAttacking();
         OnMeleeAttackCompleted?.Invoke();
 
-        yield return new WaitForSeconds(remainingTime / attackSpeedMod);
-
+        yield return new WaitForSeconds(remainingTime / effectiveSpeed);
+        // fin de golpe
+        _AnimHandler.SetParameter("PlayerWeapon", "AttackID", AnimatorControllerParameterType.Int, 0);
+        _lastAttackTime = Time.time;
         _ComboCounter++;
         _HasFinishedAttack = true;
     }

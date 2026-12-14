@@ -104,7 +104,7 @@ public class Visceral_SkillManager : Visceral_Script
     /// <returns></returns>
     public bool IsOnCooldown(string SkillID)
     {
-        return Time.time < CooldownDicc[SkillID];
+        return CooldownDicc.TryGetValue(SkillID, out float remaining) && remaining > 0f;
     }
-
 }
+

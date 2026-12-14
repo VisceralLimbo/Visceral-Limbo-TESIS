@@ -18,6 +18,8 @@ public class Exe_Skill2_ParryBehaviour : Visceral_SkillLogic
     [SerializeField] Vector3 PlayerDirector;
     [SerializeField] LayerMask ProyectileLayerMask;
     private Coroutine _ParryCoroutine;
+    private Coroutine _lockSkillCoroutine;
+
 
     [Space]
     [Header("Miscellaneous")]
@@ -79,13 +81,19 @@ public class Exe_Skill2_ParryBehaviour : Visceral_SkillLogic
 
         _Anim.speed = SkillSpeedMod;
         _AnimHandler.SetParameter("PlayerWeapon", "OnSkill2", AnimatorControllerParameterType.Trigger);   
-        StartCoroutine(LockSkill());
 
         //activo bloqueo
         _PlayerBase.SetSkillActiveState(true);
 
+        // if we are running our coroutine, stop it
+        if(_lockSkillCoroutine != null)
+        {
+            StopCoroutine(_lockSkillCoroutine);
 
-        StartCoroutine(LockSkill());
+        }
+
+        // start new coroutine
+        _lockSkillCoroutine = StartCoroutine(LockSkill());
 
         SoundManager.Instance.CreateSound()
             .WithSoundData(_SoundDataList[0])
@@ -96,8 +104,6 @@ public class Exe_Skill2_ParryBehaviour : Visceral_SkillLogic
 
    IEnumerator LockSkill()
    {
-        //catch! la animacion actual NO es la del Parry
-        print("parring!");
 
          //direccion de la camara
          Vector3 ParryDirection = _camContext.transform.forward;
@@ -146,20 +152,30 @@ public class Exe_Skill2_ParryBehaviour : Visceral_SkillLogic
             }
          }
 
-         //Catch! no terminamos la animacion del ataque
-        while (_Anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+        float enterTimeOut = 0.25f;
+
+
+        while (!_Anim.GetCurrentAnimatorStateInfo(0).IsTag("Skill2") && enterTimeOut > 0f)
         {
+            enterTimeOut -= Time.deltaTime;
             //print("animation not finished: " +_anim.GetCurrentAnimatorStateInfo(0).ToString() + _anim.GetCurrentAnimatorStateInfo(0).normalizedTime);
             yield return null;
         }
+
+        while(!_Anim.GetCurrentAnimatorStateInfo(0).IsTag("Skill2") && _Anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+        {
+            yield return null;
+        }
+
 
         _Anim.speed = 1.0f;
         //_AnimHandler.ResetAllTriggers("PlayerWeapon");
 
         // desactivo bloqueo
         _PlayerBase.SetSkillActiveState(false);
+        _lockSkillCoroutine = null;
 
-    }
+   }
 
     IEnumerator ParryCoroutine(IParriable parriable,MonoBehaviour MBRef,DamageScore DMS)
     {
