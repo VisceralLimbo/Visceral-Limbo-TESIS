@@ -22,6 +22,7 @@ public class Player_Base : Visceral_Script
     [SerializeField] private Player_MeleeAttack _MeleeAttack;
     [SerializeField] private Visceral_SkillManager _SkillManager;
     [SerializeField] private bool IsAlive = true, OnDialogue;
+    [SerializeField] private bool Player_MeleeCombo_IsAttacking;
     public PlayerContext _PlayerContext;
     public Health_Component _PlayerHealth { get; private set; }
 
@@ -85,6 +86,8 @@ public class Player_Base : Visceral_Script
         IsAlive = true;
         _PlayerHealth = GetComponentInChildren<Health_Component>();
         _PlayerHealth.OnDeath += DeathEventFlag;
+        PlayerEvents.OnStartAttacking += PlayerEvents_StartAttacking;
+        PlayerEvents.OnEndAttacking += PlayerEvents_StopAttacking;
 
         //creo e inicio Inputs
         _Player_InputActions = new PlayerInputActions();
@@ -178,14 +181,14 @@ public class Player_Base : Visceral_Script
                 _MeleeAttack.VS_Runlogic(movementInput);
 
                 // lo q ya teniamos
-                if (!movementInput.SustainedLeftMouseClick && !movementInput.LeftMouseClick)
+                if (!movementInput.SustainedLeftMouseClick && !movementInput.LeftMouseClick && !Player_MeleeCombo_IsAttacking)
                 {
                     //x2
                     ActivateSkills(movementInput);
                 }
             }
 
-            if (!movementInput.SustainedLeftMouseClick && !movementInput.LeftMouseClick)
+            if (!movementInput.SustainedLeftMouseClick && !movementInput.LeftMouseClick && !Player_MeleeCombo_IsAttacking)
             {
                 ActivateSkills(movementInput);
             }
@@ -311,6 +314,15 @@ public class Player_Base : Visceral_Script
         }
     }
 
+    private void PlayerEvents_StopAttacking()
+    {
+        Player_MeleeCombo_IsAttacking = false;
+    }
+
+    private void PlayerEvents_StartAttacking()
+    {
+        Player_MeleeCombo_IsAttacking = true;
+    }
     public void SetPlayerActive() => IsPlayerActive = true;
     public void SetPlayerInactive() => IsPlayerActive = false;
 }

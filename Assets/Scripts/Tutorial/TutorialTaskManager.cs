@@ -29,7 +29,7 @@ public class TutorialTaskManager : MonoBehaviour
 
         if (meleeAttack != null)
         {
-            meleeAttack.OnMeleeAttackCompleted += OnAttackPerformed;
+            meleeAttack.Player_MeleeComboComponent_OnMeleeAttackCompleted += OnAttackPerformed;
         }
     }
 
@@ -72,7 +72,7 @@ public class TutorialTaskManager : MonoBehaviour
     {
         if (meleeAttack != null)
         {
-            meleeAttack.OnMeleeAttackCompleted -= OnAttackPerformed;
+            meleeAttack.Player_MeleeComboComponent_OnMeleeAttackCompleted -= OnAttackPerformed;
         }
     }
 

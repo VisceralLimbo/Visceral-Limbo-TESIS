@@ -9,7 +9,7 @@ public class Player_MeleeComboComponent : Player_MeleeAttack
     [SerializeField] AnimatorHandler _AnimHandler;
     [SerializeField] Visceral_WeaponBase _Weapon;
     [SerializeField] private PlayerContext _PlayerContext;
-    public event Action OnMeleeAttackCompleted;
+    public event Action Player_MeleeComboComponent_OnMeleeAttackCompleted;
 
     private Animator _Anim;
 
@@ -67,11 +67,10 @@ public class Player_MeleeComboComponent : Player_MeleeAttack
     private IEnumerator AttackHandle()
     {
 
+        PlayerEvents.StartAttacking();
 
         float currentDamageMultiplier = _PlayerContext?.Stats?.GetFloatStatValue(_baseDamageStat) ?? 1f;
-        float attackSpeedMod = _PlayerContext?.Stats?.GetFloatStatValue(_attackSpeedStat) ?? 1f;
-
-        float effectiveSpeed = Mathf.Max(0.01f, attackSpeedMod * TimeDilationManager.GlobalTimeScale);
+        float attackSpeedMod = MathF.Max(0.01f ,_PlayerContext?.Stats?.GetFloatStatValue(_attackSpeedStat) ?? 1f);
 
         if (_ComboCounter >= Combo.ComboSequence.Length) _ComboCounter = 0;
 
@@ -85,28 +84,49 @@ public class Player_MeleeComboComponent : Player_MeleeAttack
         _AnimHandler.SetParameter("PlayerWeapon", "IsAttacking", AnimatorControllerParameterType.Bool, true); ;
         _AnimHandler.SetParameter("PlayerWeapon", "Param_AttackAnimationSpeed", AnimatorControllerParameterType.Float, attackSpeedMod);
 
+
+        // calculo de tiempos de ataque
         float startTime = (float)currentAttack.StartDealingDamageFrame / currentAttack.AnimFrameRate;
         float damageDuration = ((float)currentAttack.EndDealingDamageFrame - currentAttack.StartDealingDamageFrame) / currentAttack.AnimFrameRate;
         float remainingTime = ((float)currentAttack.AnimationLenght - currentAttack.EndDealingDamageFrame) / currentAttack.AnimFrameRate;
 
-        yield return new WaitForSeconds(startTime / effectiveSpeed);
+        //wait hasta el comienzo del ataque
+        yield return WaitForDilatedTime(startTime, attackSpeedMod);
+        // frames de ataque
 
         // Disparamos el evento para que las visuales (trails, sonidos) reaccionen
         PlayerEvents.StartAttacking();
         _Weapon.Attacking();
 
-        yield return new WaitForSeconds(damageDuration / effectiveSpeed);
+        // wait fin de frames de ataque
+        yield return WaitForDilatedTime(damageDuration, attackSpeedMod);
+        // fin de frames de ataque
 
         _Weapon.StopAttacking();
-        PlayerEvents.EndAttacking();
-        OnMeleeAttackCompleted?.Invoke();
 
-        yield return new WaitForSeconds(remainingTime / effectiveSpeed);
+        yield return WaitForDilatedTime(remainingTime, attackSpeedMod);
+
         // fin de golpe
+        Player_MeleeComboComponent_OnMeleeAttackCompleted?.Invoke();
+        PlayerEvents.EndAttacking();
+
+        _Anim.speed = TimeDilationManager.GlobalTimeScale;
         _AnimHandler.SetParameter("PlayerWeapon", "AttackID", AnimatorControllerParameterType.Int, 0);
         _lastAttackTime = Time.time;
         _ComboCounter++;
         _HasFinishedAttack = true;
+    }
+
+    private IEnumerator WaitForDilatedTime(float duration, float attackSpeedMod)
+    {
+        float elapsedTime = 0f;
+        while (elapsedTime < duration)
+        {
+            float timeScale = TimeDilationManager.GlobalTimeScale;
+            _AnimHandler.SetParameter("PlayerWeapon", "Param_AttackAnimationSpeed",AnimatorControllerParameterType.Float,attackSpeedMod);
+            elapsedTime += Time.deltaTime * attackSpeedMod * timeScale;
+            yield return null;
+        }
     }
 
     void sheateWeapon() => _Weapon.gameObject.SetActive(false);
