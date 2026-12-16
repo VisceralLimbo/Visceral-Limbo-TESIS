@@ -901,8 +901,6 @@ MonoBehaviour:
   PlayerGameObject: {fileID: 4498811984456590778}
   PlayerTransform: {fileID: 5871233309053035945}
   KCCMotor: {fileID: 5480121978322433914}
-  _HPIdentifier: {fileID: 11400000, guid: a24223fe7a7df294d92f45d44ddcd143, type: 2}
-  _DamageIdentifier: {fileID: 11400000, guid: 044f55e8cf581754db8edab019ecc805, type: 2}
   faction: 1
   EnemyValueScore: 1000
 --- !u!114 &8092944925386223701
@@ -1196,7 +1194,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5449153354456122023}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0be8789af84c947418e435027fd17424, type: 3}
   m_Name: 
@@ -1207,17 +1205,18 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 192
     _DamageCheck: 0
-    _ExpansionSpeed: 5
-    _MaxRadius: 50
+    _ExpansionSpeed: 24
+    _MaxRadius: 60
     _Damage: 30
     _Knockback: 4
     _DamageResetTimer: 3
     _KnockbackYStrenght: 1
     _ExpandOnY: 0
-    _VisualElement: {fileID: 0}
+    _VisualElement: {fileID: 1744544039506915992, guid: 23850336956121e46ac6ef3cc05f6986,
+      type: 3}
   _OwnerContext: {fileID: 4503892774817222897}
   _Visuals: {fileID: 0}
-  _CurrentRadius: 0
+  _CurrentRadius: 5
   DrawGizmos: 1
 --- !u!1 &6548380599138473957
 GameObject:
@@ -1545,8 +1544,8 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 192
     _DamageCheck: 0
-    _ExpansionSpeed: 5
-    _MaxRadius: 50
+    _ExpansionSpeed: 24
+    _MaxRadius: 60
     _Damage: 30
     _Knockback: 4
     _DamageResetTimer: 3
@@ -1556,7 +1555,7 @@ MonoBehaviour:
       type: 3}
   _OwnerContext: {fileID: 4503892774817222897}
   _Visuals: {fileID: 0}
-  _CurrentRadius: 0
+  _CurrentRadius: 5
   DrawGizmos: 1
 --- !u!1 &8218591002988278101
 GameObject:

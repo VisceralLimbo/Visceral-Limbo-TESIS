@@ -70,17 +70,30 @@ public class ExpandingShockWave : MonoBehaviour
         this.transform.position = StartingPosition;
         this.enabled = true;
 
-        if(_Visuals != null)
+        if (_Visuals != null)
         {
-            _Visuals?.SetActive(true);
+            _Visuals.SetActive(true);
+
+            ParticleSystem ps = _Visuals.GetComponent<ParticleSystem>();
+            if (ps == null)
+            {
+                ps = _Visuals.GetComponentInChildren<ParticleSystem>();
+            }
+
+            if (ps != null)
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                ps.Play(true);
+            }
         }
     }
 
     public void Start()
     {
-        if(_Config._VisualElement != null && _Visuals == null)
+        if (_Config._VisualElement != null && _Visuals == null)
         {
-            _Visuals = Instantiate(_Config._VisualElement,this.transform);
+            _Visuals = Instantiate(_Config._VisualElement, this.transform);
+            _Visuals.SetActive(false);
         }
 
     }
