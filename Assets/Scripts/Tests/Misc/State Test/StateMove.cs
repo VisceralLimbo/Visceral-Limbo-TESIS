@@ -74,6 +74,13 @@ public class StateMove : BaseState
 
     public override void OnEnter(VisceralStateMachine CTX)
     {
+
+        if (_AnimatorHandler != null)
+        {
+            _AnimatorHandler.SetParameter("Wretched", "IsMoving"
+                , AnimatorControllerParameterType.Trigger);
+        }
+
         base.OnEnter(CTX);
         _MovementStrategy.SetActiveState(true);
         stateMachine.SetGlobalCondition("BiteMelee", false);
@@ -81,6 +88,7 @@ public class StateMove : BaseState
 
     public override void OnExit(VisceralStateMachine CTX)
     {
+        _AnimatorHandler.ResetTrigger("Wretched", "IsMoving");
         stateMachine.SetGlobalCondition("Moving", false);
         _MovementStrategy.KillAllMovement();
     }
@@ -97,12 +105,6 @@ public class StateMove : BaseState
 
         _MovementStrategy.UpdateVelocity(TargetDirection);
         _MovementStrategy.UpdateRotation(TargetDirection);
-
-        if (_AnimatorHandler != null)
-        {
-            _AnimatorHandler.SetParameter("Wretched", "IsMoving"
-                , AnimatorControllerParameterType.Trigger);
-        }
 
         if (_SoundData != null && _SoundData.Clip != null)
         {
@@ -128,9 +130,6 @@ public class StateMove : BaseState
         if (Distance <= _MinBiteDistance)
         {
             stateMachine.SetGlobalCondition("BiteMelee", true);
-
-            print("AnkleBiter");
-
             return;
         }
    

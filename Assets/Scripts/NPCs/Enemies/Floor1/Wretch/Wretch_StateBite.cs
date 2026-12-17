@@ -57,7 +57,8 @@ public class Wretch_StateBite : BaseState
     {
         if(_AnimHandler != null)
         {
-            _AnimHandler.SetParameter("Wretched", "IsCharging", AnimatorControllerParameterType.Trigger);
+           _AnimHandler.SetParameter("Wretched", "IsCharging", AnimatorControllerParameterType.Trigger);
+            _AnimHandler.SetParameter("Wretched", "boogalo", AnimatorControllerParameterType.Bool,true);
         }
 
         _AnimationPulse = 0;
@@ -125,6 +126,7 @@ public class Wretch_StateBite : BaseState
 
         if (!FinishedAttack)
         {
+           
             if (_AnimationPulse > _StopDealingDamage)
             {
                 FinishedAttack = true;
