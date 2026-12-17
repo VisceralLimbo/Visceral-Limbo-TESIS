@@ -96,6 +96,9 @@ public class ExpandingShockWave : MonoBehaviour
             _Visuals.SetActive(false);
         }
 
+        _CurrentRadius = 0f;
+        transform.localScale = Vector3.one;
+        this.enabled = false;
     }
 
     private void Update()
