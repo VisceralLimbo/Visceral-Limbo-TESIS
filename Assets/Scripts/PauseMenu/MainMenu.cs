@@ -80,6 +80,13 @@ public class MainMenu : MonoBehaviour
         PlayerPrefs.DeleteAll();
         PlayerPrefs.Save(); // guardo lo borrado
 
+
+        // reset del game manager
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ResetProgress();
+        }
+
         // CS_settingsUI crea los valores default de nuevo
 
         if (CS_settingsUI.Instance != null)
@@ -96,6 +103,9 @@ public class MainMenu : MonoBehaviour
             // llamo al refresh
             uiManager.RefreshUIFromPlayerPrefs();
         }
+
+        // actualizo el boton de la tienda
+        UpdateShopButton();
     }
 
     public void LoadGameScene(string sceneName)

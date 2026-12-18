@@ -141,4 +141,19 @@ public class GameManager : MonoBehaviour
         // regenero proc gen en el siguiente lvl
         SceneManager.LoadScene("Proc Gen Scene");
     }
+    public void ResetProgress()
+    {
+        // reinicio el lvl
+        currentLevel = 1;
+
+        // borro el inv
+        savedInventory.Clear();
+
+        // reset gulag
+        AlreadyUseGulag = false;
+        posAntesDeMorir = Vector3.zero;
+
+        Debug.Log("reset a lvl 1");
+    }
+
 }
