@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 
@@ -7,8 +8,12 @@ public class FallingStoneSpawner : MonoBehaviour
     [SerializeField] private FallingStoneTrap stonePrefab;
     [SerializeField] private Transform spawnPoint;
 
-    [Header("Respawn")]
-    [SerializeField] private float respawnDelay = 3f;
+    [Header("Respawn aleatorio")]
+    [SerializeField] private float minRespawnDelay = 2f;
+    [SerializeField] private float maxRespawnDelay = 4f;
+
+    [Header("Particulas")]
+    [SerializeField] private GameObject spawnParticles;
 
     private FallingStoneTrap currentStone;
 
@@ -30,19 +35,38 @@ public class FallingStoneSpawner : MonoBehaviour
     {
         while (true)
         {
-            // spawneo la peidra en el spawn
+            // spawneo aleatorio mente la peidra en el spawn
+            float randomDelay = Random.Range(
+                minRespawnDelay,
+                maxRespawnDelay
+            );
+
+            yield return new WaitForSeconds(randomDelay);
+
+            // instancio
             currentStone = Instantiate(
                 stonePrefab,
                 spawnPoint.position,
                 spawnPoint.rotation
             );
 
-            // espero a q se rompa
-            while (currentStone != null)
-                yield return null;
+            // particulas
+            if (spawnParticles != null)
+            {
+                GameObject particles = Instantiate(
+                    spawnParticles,
+                    spawnPoint.position,
+                    Quaternion.identity
+                );
 
-            // delay para el respawn
-            yield return new WaitForSeconds(respawnDelay);
+                Destroy(particles, 5f);
+            }
+
+            // se rompe
+            while (currentStone != null)
+            {
+                yield return null;
+            }
         }
     }
 }
