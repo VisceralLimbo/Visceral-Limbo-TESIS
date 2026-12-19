@@ -30,6 +30,10 @@ public class Corpus_ButtSlam : BaseState, IStateEnergyCost
 
     float _AirTimer;
     [SerializeField] float _MinAirTime = 0.2f;
+    [SerializeField] float _AirHitRadius;
+    [SerializeField] float _AirHitCooldown;
+    private Dictionary<Health_Component, float> _airHitCooldowns = new Dictionary<Health_Component, float>(); 
+
 
     [Space]
 
@@ -85,6 +89,7 @@ public class Corpus_ButtSlam : BaseState, IStateEnergyCost
         _FinishedAttack = false;
         _WindupPulse = 0;
         _AirTimer = 0;
+        _airHitCooldowns.Clear();
 
         _MinStateLifetime = 0;
     }
@@ -93,6 +98,7 @@ public class Corpus_ButtSlam : BaseState, IStateEnergyCost
     {
         //_AnimatorHandler.SetParameter("Corpus_Anim", "Idle", AnimatorControllerParameterType.Trigger);
         base.OnExit(CTX);
+        _KnockbackTrigger.Activate(false);
         _Main_State.NotifyAttackFinished();
         _ExecutingAttack = false;
         _FinishedAttack = false;
@@ -155,39 +161,36 @@ public class Corpus_ButtSlam : BaseState, IStateEnergyCost
                 _MoveStrategy.ApplyExternalForce(Vector3.up, _JumpStrenght);
             }
 
-            // vamos a hacer daño al jugador si se para debajo del jefe
-            hits = Physics.OverlapSphere(_Model.transform.position, attackradius);
+            // calculo overlapsphere
+            hits = Physics.OverlapSphere(_Model.transform.position, _AirHitRadius);
 
-            if (hits.Length > 0)
+            // por cada hit
+            foreach (Collider collider in hits)
             {
-                // Lista para evitar doble daño a la misma entidad con multiples colliders
-                List<Health_Component> damagedTargets = new List<Health_Component>();
+                // checks null
+                if (!collider.TryGetComponent(out Health_Component playerHp)) continue;
+                if (playerHp.Context == null || playerHp.Context == _Main_State.playerContext) continue;
 
-                foreach (Collider collider in hits)
+                // si tiene valor de airhit y el timer es menor al siguiente hit => ignoramos
+                if (_airHitCooldowns.TryGetValue(playerHp, out float nextHitTime) && _AirTimer < nextHitTime)
+                    continue;
+
+                DamageScore DMScore = new DamageScore
                 {
-                    if (collider.TryGetComponent(out Health_Component playerHp))
-                    {
-                        if (playerHp == null || playerHp.Context == null) continue;
+                    Attacker = _Main_State.playerContext,
+                    FactionID = _Main_State.playerContext.faction,
+                    DamageAmount = 1,
+                    ElementalDamage = ElementType.Physical
+                };
 
-                        // Ignorar self y duplicados
-                        if (playerHp.Context == _Main_State.playerContext) continue;
-                        if (damagedTargets.Contains(playerHp)) continue;
+                Vector3 dir = playerHp.Context.PlayerTransform.position - _Model.transform.position;
+                dir.y = 1f;
+                dir.Normalize();
 
-                        DamageScore DMScore = new DamageScore();
-                        DMScore.Attacker = _Main_State.playerContext;
-                        DMScore.FactionID = _Main_State.playerContext.faction;
-                        DMScore.DamageAmount = 1;
-                        DMScore.ElementalDamage = ElementType.Physical;
+                playerHp.TakeDamageWithKnockback(dir, AttackKnockback * 2f, DMScore);
 
-                        Vector3 Dir = playerHp.Context.PlayerTransform.position - _Model.transform.position;
-                        Dir.Normalize(); 
-                        Dir.y = 0.1f;
-
-                        playerHp.TakeDamageWithKnockback(Dir, AttackKnockback *2, DMScore);
-
-                        damagedTargets.Add(playerHp);
-                    }
-                }
+                // guardamos nuevo cooldown
+                _airHitCooldowns[playerHp] = _AirTimer + _AirHitCooldown;
             }
 
             // estamos cayendo, asi que pasamos animator a nuevo estado
