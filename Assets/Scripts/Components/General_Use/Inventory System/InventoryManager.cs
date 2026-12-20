@@ -62,8 +62,9 @@ public class InventoryManager : MonoBehaviour
         //nuevo item
         if (!_Inventory.ContainsKey(item))
         {
+            Vector3 inventoryPosition = this.transform.position + Vector3.up * 10f;
             //instanciado de items
-            var newItem = Instantiate(item.ItemDataPrefab,this.transform.position,Quaternion.identity,this.transform);
+            var newItem = Instantiate(item.ItemDataPrefab, inventoryPosition, Quaternion.identity,this.transform);
             // si apagarlo hace que algo se rompa se lo puede mover a otro punto lejos del mapa y listo 
             //  new Vector3(9999,9999,9999), por ejemplo esto iria reemplazando a this.transform.position y listo
             newItem.SetActive(true);

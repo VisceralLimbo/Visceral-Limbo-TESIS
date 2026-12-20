@@ -67,7 +67,7 @@ public class Player_MeleeComboComponent : Player_MeleeAttack
     private IEnumerator AttackHandle()
     {
 
-        PlayerEvents.StartAttacking();
+        //PlayerEvents.StartAttacking(); ¿doble sonido?
 
         float currentDamageMultiplier = _PlayerContext?.Stats?.GetFloatStatValue(_baseDamageStat) ?? 1f;
         float attackSpeedMod = MathF.Max(0.01f ,_PlayerContext?.Stats?.GetFloatStatValue(_attackSpeedStat) ?? 1f);
