@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 1252225121660891879}
   - component: {fileID: 271371040557023877}
   - component: {fileID: -6037010477922952310}
+  - component: {fileID: 3478903771249081624}
+  - component: {fileID: 8608082559000045964}
   m_Layer: 0
   m_Name: Jug_02
   m_TagString: Untagged
@@ -133,3 +135,53 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &3478903771249081624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747650783486759730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f86b2657d05ec1f478ff1c56335e444d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fracturedBoxPrefab: {fileID: 0}
+  destroyFragmentsAfter: 5
+  explosionForce: 4
+  breakingParticlesPrefab: {fileID: 0}
+  particleSpawnPoints: []
+  breakingSound:
+    Clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    Loop: 0
+    PlayOnAwake: 0
+    SpatialBlend: 1
+    MinimunSoundDistance: 0
+    MaximunSoundDistance: 0
+    IsFrequent: 0
+--- !u!114 &8608082559000045964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747650783486759730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 472673f96eb08914996d06c926556dcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundData: []
+  HealingSoundData: []
+  CurrentHealth: 0
+  MaxHealth: 0
+  DamageReduction: 0
+  Defense: 0
+  DamageInvulnerability: 0
+  _RB: {fileID: 0}
+  DestroyOnDeath: 0
+  DesactivateOnDeath: 0
+  Died: 0
+  _Context: {fileID: 0}
