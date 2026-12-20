@@ -71,7 +71,7 @@ public class ShopNexus : MonoBehaviour
         // chequeo si puedo pagar
         if (!BloodEchoesManager.CanPurchase(Cost))
         {
-            Debug.Log("No tenes Blood Echoes suficientes");
+            Debug.Log("No tenes Ecos de Sangre suficientes.");
             UpdateUI();
             return;
         }
@@ -86,7 +86,7 @@ public class ShopNexus : MonoBehaviour
 
         UpdateUI();
 
-        Debug.Log($"Compraste {ItemToSell.ItemName} por {Cost} Blood Echoes.");
+        Debug.Log($"Compraste {ItemToSell.ItemName} por {Cost} Ecos de Sangre.");
     }
 
     public void UpdateUI()
@@ -97,7 +97,7 @@ public class ShopNexus : MonoBehaviour
         float currentCurrency = BloodEchoesManager.BloodEchoes;
 
         StatusText.text =
-            $"Costo: {Cost} Blood Echoes. Tenés: {currentCurrency:F0}";
+            $"Costo: {Cost} Blood Echoes. Tienes: {currentCurrency:F0}";
 
         BuyButton.interactable = currentCurrency >= Cost;
     }
