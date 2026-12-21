@@ -7186,6 +7186,7 @@ MonoBehaviour:
   _SkillManager: {fileID: 6517383520978276483}
   IsAlive: 1
   OnDialogue: 0
+  Player_MeleeCombo_IsAttacking: 0
   _PlayerContext: {fileID: 388799400367065248}
   _uiElementToMove: {fileID: 0}
   moveAmount: 220
@@ -19127,6 +19128,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2647970966893410937}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &2846054379004620554 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 270300573083456883, guid: 11a43635e24902240aabc4e9403ea8d2,
+    type: 3}
+  m_PrefabInstance: {fileID: 2647970966893410937}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7422629132598136328 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4881060105484825713, guid: 11a43635e24902240aabc4e9403ea8d2,
@@ -21206,6 +21213,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 338128638006329}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2bd812f06f25e9343843fa328055baaa,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3398543771919623269}
   m_SourcePrefab: {fileID: 100100000, guid: 2bd812f06f25e9343843fa328055baaa, type: 3}
 --- !u!4 &4694740252791429965 stripped
 Transform:
@@ -21240,6 +21251,47 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3398543771919623269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5362874347921605111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 769e75392305d3242a4cd63cd47e097a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _IsBleedActive: 0
+  _IsBoostActive: 0
+  _SwordMeshRenderer: {fileID: 2846054379004620554}
+  _NormalMaterial: {fileID: 2100000, guid: f29ce19c9349a8049a0716b67b5b1d15, type: 2}
+  _BoostMaterialGold: {fileID: 2100000, guid: ae8c75f743f4aff4abf9d3907113afe5, type: 2}
+  _BleedColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+  _BleedBlendValue: 0.04
+  _swordTrails:
+  - {fileID: 5575914093144609770}
+  - {fileID: 5476028797972933264}
+  - {fileID: 48249458345958092}
+  - {fileID: 9029175990160676243}
+  - {fileID: 7479621598663930329}
+  _bleedSwordTrails:
+  - {fileID: 6138821867695395256}
+  - {fileID: 4111255975445171911}
+  - {fileID: 7113747091310490680}
+  - {fileID: 1734360123523021629}
+  - {fileID: 7685938170045066621}
+  swingSound:
+    Clip: {fileID: 8300000, guid: a2d450b1fbc9f754ab5d23e07a22fce6, type: 3}
+    mixerGroup: {fileID: -8742619173097497107, guid: ef146cfd61eeb1f4dabb04e83eca930a,
+      type: 2}
+    Loop: 0
+    PlayOnAwake: 0
+    SpatialBlend: 1
+    MinimunSoundDistance: 0
+    MaximunSoundDistance: 0
+    IsFrequent: 1
 --- !u!4 &6157231137654056698 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1431943502034967132, guid: 2bd812f06f25e9343843fa328055baaa,
